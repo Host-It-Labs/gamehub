@@ -155,6 +155,7 @@ public/reels/*
 !public/3d/rota/models/town-c01b9eeb.glb
 !public/3d/rota/models/vehicles-cc7dd9cc.glb
 !public/3d/rota/models/works-51f1f67e.glb
+!public/apple-touch-icon.png
 !public/art/diner/icons/bell.webp
 !public/art/diner/icons/bin.webp
 !public/art/diner/icons/bolt.webp
@@ -552,7 +553,11 @@ public/reels/*
 !public/geography/c2514e624ae011d1.jpg
 !public/geography/e9771ed6592d374a.jpg
 !public/geography/f1784c2e001a3e72.jpg
+!public/manifest.webmanifest
 !public/maps/earth-satellite.jpg
+!public/pwa-icon-192.png
+!public/pwa-icon-512.png
+!public/pwa-icon-maskable-512.png
 !public/reels/alto-tall-360.mp4
 !public/reels/alto-tall-720.mp4
 !public/reels/alto-tall.jpg

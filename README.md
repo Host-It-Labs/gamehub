@@ -81,7 +81,7 @@ Solo matches and tutorials remain device-local and require no account. Online ma
 The public image supports Linux AMD64 and ARM64:
 
 ```sh
-docker pull ghcr.io/host-it-labs/gamehub:0.32.0
+docker pull ghcr.io/host-it-labs/gamehub:0.32.1
 cp .env.example .env
 # Edit PUBLIC_ORIGIN to your public HTTPS URL.
 docker compose up -d

@@ -26,6 +26,11 @@ import { dinerArtAssets } from '../lib/games/diner/art.ts';
 
 const assets = new Set([
   '/favicon.svg',
+  '/manifest.webmanifest',
+  '/apple-touch-icon.png',
+  '/pwa-icon-192.png',
+  '/pwa-icon-512.png',
+  '/pwa-icon-maskable-512.png',
   '/maps/earth-satellite.jpg',
   '/audio/ambience/CREDITS.md',
 ]);

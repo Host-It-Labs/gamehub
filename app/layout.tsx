@@ -4,10 +4,14 @@ import { MobileViewport } from '@/components/game/mobile-viewport';
 import { CopyGuard } from '@/components/game/copy-guard';
 import { TurnSignal } from '@/components/game/turn-signal';
 import { themeScript } from '@/lib/theme-script';
+import { InstallGate } from '@/components/pwa/install-gate';
 export const metadata: Metadata = {
   title: 'Gamehub — Your little corner of play',
   description:
-    'Three original tabletop escapes. Play Nox, Mora, and Yata with tutorials and three bot levels.',
+    'A collection of games to play together or on your own.',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'Gamehub', statusBarStyle: 'default' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
 };
 export const viewport: Viewport = {
   width: 'device-width',
@@ -25,12 +29,15 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.gamehubInstallPrompt=e;window.dispatchEvent(new Event('gamehub-install-ready'))})` }} />
       </head>
       <body>
-        {children}
-        <MobileViewport />
-        <CopyGuard />
-        <TurnSignal />
+        <InstallGate>
+          {children}
+          <MobileViewport />
+          <CopyGuard />
+          <TurnSignal />
+        </InstallGate>
       </body>
     </html>
   );
