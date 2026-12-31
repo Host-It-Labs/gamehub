@@ -30,6 +30,8 @@ import { DeskPresence } from './desk-presence.ts';
 import { FolioRuns } from './folio.ts';
 import { ArenaRooms, ArenaRefusal, type ArenaOptions } from './arena.ts';
 import { RotaRooms, type RotaOptions } from './rota.ts';
+import { isClassic } from '../lib/games/classics/room.ts';
+import { ClassicRooms } from './classics.ts';
 import { AltoRooms, type AltoRoomOptions } from './alto.ts';
 import { DinerRooms, type DinerOptions } from './diner.ts';
 import { flagContent, flaggedTitle } from './content-flags.ts';
@@ -104,6 +106,7 @@ export async function makeServer(
   const tables = new Tables(db, (invite, id) =>
     [...clients].some((c) => c.invite === invite && c.who.id === id),
   );
+  const classics = new ClassicRooms(db, tables);
   const dummyPassword = await hashPassword(token());
   let stopping = false;
   function send(res: ServerResponse, status: number, value: unknown) {
@@ -655,6 +658,19 @@ export async function makeServer(
         }
         throw new HttpError(405, 'Method not allowed.');
       }
+      if (path.startsWith('/api/classics/')) {
+        const match = /^\/api\/classics\/([A-Za-z0-9_-]{32})(?:\/(commands))?$/.exec(path);
+        check(match, 404, 'Match not found.');
+        const [, room, action] = match;
+        if (!action && req.method === 'GET') {
+          send(res, 200, classics.access(room, who));
+          return;
+        }
+        check(action === 'commands' && req.method === 'POST', 405, 'Method not allowed.');
+        limit(`classic:${who?.id ?? ip}`, 120);
+        send(res, 200, classics.access(room, who, await body(req)));
+        return;
+      }
       if (path.startsWith('/api/arena/')) {
         // Arena battles run in memory; only seated players may open one.
         const match = /^\/api\/arena\/([A-Za-z0-9_-]{32})(?:\/(events|commands|again|deck|quest|draft))?$/.exec(path);
@@ -925,6 +941,8 @@ export async function makeServer(
         // everyone at the table in it, and send the table there.
         limit(`command:${who.id}`, 120);
         const input = await body(req);
+        // Membership or the admin may have changed while reading the request.
+        const t = tables.get(invite);
         tables.checkLaunch(t, who);
         const guest = (m: { id: string; name: string }): Identity => ({
           id: m.id,
@@ -948,6 +966,8 @@ export async function makeServer(
         } else if (input.kind === 'rota') {
           // Rota seats everyone at the table; bots take any seats left over.
           url = `/rota/${rota.launch(invite, t.owner, t.members, input)}`;
+        } else if (isClassic(input.kind)) {
+          url = `/classics/${classics.launch(t, input.kind, input.seats)}`;
         } else if (input.kind === 'folio') {
           check(t.members.length <= 3, 409, 'Puzzles seats one to three players.');
           const run = input.token
@@ -1061,6 +1081,8 @@ export async function makeServer(
       path === '/folio' ||
       path === '/arena' ||
       path === '/rota' ||
+      isClassic(path.slice(1)) ||
+      /^\/classics\/[A-Za-z0-9_-]{32}$/.test(path) ||
       path === '/alto' ||
       path === '/diner' ||
       path === '/sound-lab' ||
@@ -1146,6 +1168,7 @@ export async function makeServer(
     clearInterval(sweeper);
     arena.close();
     alto.close();
+    classics.close();
     diner.close();
     deskPresence.close();
     for (const seats of jobs.values())

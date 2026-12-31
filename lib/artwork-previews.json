@@ -94,5 +94,29 @@
   "/art/optimized/box-rota-wide-v5.webp": {
     "preview": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASokAAwAPv1mq06rJSQiNVgIAWAfiWIAnQAWYUoRKtzUtbjqhf3oAP5b7SPRIyme79AhIj3mas286JEFMv6x7YuUQRka46vTh8n04cOqkV5mIcT1ASzqZDmBlpC/ab8/pCj9qQjq5hqkAcPG3w/M56B/p82O1PHMZ69QXcRNfoX2Q4C9VneaAAAA",
     "srcSet": "/art/optimized/box-rota-wide-v5-768.webp 768w, /art/optimized/box-rota-wide-v5.webp 1536w"
+  },
+  "/art/optimized/box-durak-blind-v1.webp": {
+    "preview": "data:image/webp;base64,UklGRnIBAABXRUJQVlA4IGYBAADQBgCdASoYABgAPm0ylUekIqIhKAgAgA2JZgCdMoRwAc9zUA6OgcwOHEt+5R0+khnHhxU39HYD4+VOWOArSQAA/vnqVVdH+tIPOJ3qxLAqmVcfcey8+xig+GpqmTlG/NXxPJfnj6NS9eozNWQnFuQC1XzkmkiqX/2or52ngW5Lhw+nHhgOyfpvUr8rxjslm3AnF7MwU1a6j/ashXC03LjKSkJ7ooNYW52+Xb+GjbOA5fJ12yexL/kd23w5lEuU1eHSGoJwl4JbmFRng4VpbY3m7Sd1ztdx+0RjLiF/M+8X70hjEg/2ZnhEdioTf3Xv/z3KPdf/CauvjDHm2PX/5mDcKk95nTH/dIT/f3x/nMg1xYnYl7vZMLgmbhcGdCmLgAKmILlLMo30aXn4XNGs5BQA1CiQsbCb0Q/Odteb/6Hn8W5CiLWxY+vVXv1Ann/lfIn4doz2+Ta4zMEoD4rNkw1Z8Af0jQAA",
+    "srcSet": "/art/optimized/box-durak-blind-v1-320.webp 320w, /art/optimized/box-durak-blind-v1-640.webp 640w, /art/optimized/box-durak-blind-v1.webp 1024w"
+  },
+  "/art/optimized/box-durak-wide-v1.webp": {
+    "preview": "data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAABQBQCdASokAAwAPm0skkYkIqGhKqwAgA2JZgCpI3+VhD5zDw1V8DrtnbgDDX/keMvPO8AA/vnqTqYAcP4N3g7hCZ+VzIL7j2T85Lno7p+7+ZPuohb+VoPapR+5ZPROnRjfyGAHxhozUl/GV6Tttp82Q8lVLrNm1ap/jnPMVq84P9l+mH8wO1vcJqd9qS5VJtc2Nr/aHP+OcleJKo4dP2PknRLLX3ixTxP58/+n6p58v/Br/mXpquLJp/rIT+o7YiVzOa+4X9i186LbdbXHM+59Cf/4XU/Uso9dgXcGObseYutpYUMv5zOT5pwmRXkJ/EsLAzfwVT3LJRIdm1HP4jKvZGE4y8BZL/KB8NRJWyhZ1j4tYJIL/MxKeYUJQAAA",
+    "srcSet": "/art/optimized/box-durak-wide-v1-768.webp 768w, /art/optimized/box-durak-wide-v1.webp 1536w"
+  },
+  "/art/optimized/box-rummy500-blind-v1.webp": {
+    "preview": "data:image/webp;base64,UklGRlwBAABXRUJQVlA4IFABAACQBgCdASoYABgAPm0wk0ckIqGhKAqogA2JagCdGaA20HP/i1pTmBw5U62dEoUVhPV9fhUZF5rOt7x0o/yAAP74frI2+gf+v/dtuxPsL4P+82IhBkUHc5GjsJAVbGSdoHkCq7VgjK7ODCiDh5NgaWL9xn9i/an2E5cui985QuVIY3tlTT9Z6Wn6bL1xBchLDPTk3Q5/smf1fMEfkJ5xsS06a8/ahnRxFH3dW/nOr+JjOQFNXWkB7pxWStohOuPm370QNuYoTTbvqp35Wmlo9il95+x63SnweOQr8yJ3RtwhmT9ywCZ0Ov9fE36Y9neXw4Pa0EPJkfv4v10RuORzWjicPQcxkQS7jXYFNujWs1AVrbx2CLJeFP2+cFJ8hrk8iM+PsxH+qSQSjcmm4EUlc06O1PAu1AdzonxAXDGuxePuOEZsoRwtl0tix3ykRb4AAAA=",
+    "srcSet": "/art/optimized/box-rummy500-blind-v1-320.webp 320w, /art/optimized/box-rummy500-blind-v1-640.webp 640w, /art/optimized/box-rummy500-blind-v1.webp 1024w"
+  },
+  "/art/optimized/box-rummy500-wide-v1.webp": {
+    "preview": "data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABQBQCdASokAAwAPm0wlEckIqIhKqgAgA2JYgCdMt8ludsAE1cITrhUWmw3ff4pL+mH8cAA/vh+sv3bs9dO0QnK1I2AoLwaQEfjij1Gf/iauqCQmsqYu+4huWTcxyTM+4O2xGBPmJXWKZg9ss0qCC2f52pt+j3A285uaNajqDadmDx2OUgDYXp/oEKf8t+J28iV9f+dYwO/4mBCRbAj6SZusDA0zdYqO0b/IRj1+J4B+5Y24v/GU4cI0eA2bCUNj78Tp6ITyXYxV3wD5Zprhvi1tyrYpZcQR3iDbadhk/fYw2LIbb63QuSz62hG9a8GdhFdI6botVPyTyv4AAA=",
+    "srcSet": "/art/optimized/box-rummy500-wide-v1-768.webp 768w, /art/optimized/box-rummy500-wide-v1.webp 1536w"
+  },
+  "/art/optimized/box-yaniv-blind-v1.webp": {
+    "preview": "data:image/webp;base64,UklGRnQBAABXRUJQVlA4IGgBAACwBgCdASoYABgAPm0ylUekIqIhKAgAgA2JagCdMtwgA5//TMxyg3pIcwOHJrgwvFnnHJ2fEWY+Rjt6GwXAAAD++epVjdQcxaC722ywk6V3HEG4HhP/frCi60MfDIdBOgzY1h3pyHRB8APr33NkfdCqGYJQmfyi/dp/LMOYXEtyGzP28VXFeFSGyHTYuzMzsjySrTf4A/nrobJph6o4TjeYUyNigf4OUr0PoiRJ4kS+Sxim8D72hC+aIXEb9Snr2lMd8DTPoSeZK9W7sIhMDtsV43Iq91ou/Bs0V/zX3mu2vK9R8r4+wqO2r/wNvN93/v/+rn+R9j4dy3HI8vMkF//b2EL7Ghcbu4U96dHch4Bx8Zulvfz6dPU310AN19emzqG361Jw6DtSheG2oZ7/aimr1wY+82lTCuJfVTMFDTn5Qv/EyXJ//C+riJBPo+pbMHHntmdw87v2zBVJDyDhNRIKWTthLTBAAAA=",
+    "srcSet": "/art/optimized/box-yaniv-blind-v1-320.webp 320w, /art/optimized/box-yaniv-blind-v1-640.webp 640w, /art/optimized/box-yaniv-blind-v1.webp 1024w"
+  },
+  "/art/optimized/box-yaniv-wide-v1.webp": {
+    "preview": "data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAAAQBgCdASokAAwAPmUoj0WkIqEapABABkSzAE6Zdn2ggAVQHuP+fd9KRigyPGB0/KIP6uUBmej6rYAA/vsKDOAL3f8njssyA66DJrQkyLshP4QqyUjn6J9iNnBkdVczCDFdsJzX7Xfvuf0NZLAiliLhjXP4y3mzyjx+f2iaJ1/KHLQQWY5xBAKoReIksUZwPe7ukEz4QnQs/4PoE3ztP7Mv7bbNnjh4gX6wuJUjZhxT0FxbLI2xlQuOm6vK6JPeEYSPFD6je1iDPbf/en//+56mRWBfl5f8sD//dNPKHpKv0cz7CGR/BWPTbZS1MoX+GnljbmkryIg9WrU34xcQOhgZwI+n9OeN64ThM05cJQA9cts8gAA=",
+    "srcSet": "/art/optimized/box-yaniv-wide-v1-768.webp 768w, /art/optimized/box-yaniv-wide-v1.webp 1536w"
   }
 }

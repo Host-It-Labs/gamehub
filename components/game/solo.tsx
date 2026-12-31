@@ -45,6 +45,7 @@ import { RelicSetupBox } from './relic-box';
 import { ArenaSetupBox } from './arena/arena-box';
 import { RotaSetupBox } from './rota/rota-box';
 import type { RotaChoice } from './rota/rota-save';
+import { ClassicSetupBox, isClassic, type ClassicChoice } from './classics/setup';
 import { AltoSetupEntry, type AltoChoice } from './alto/alto-entry';
 import { DinerSetupBox } from './diner/diner-box';
 import type { DinerChoice } from './diner/diner-entry';
@@ -60,6 +61,7 @@ import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from 'rea
 const ArenaGame = lazy(() => import('./arena/arena-entry'));
 // Rota's table, engine and bots load only when a match opens.
 const RotaSolo = lazy(() => import('./rota/rota-solo'));
+const ClassicSolo = lazy(() => import('./classics/solo'));
 // Alto's table loads only when a match opens.
 const AltoSolo = lazy(() => import('./alto/alto-game'));
 // Diner's 3D room loads only when a shift opens.
@@ -127,7 +129,7 @@ export default function SoloGame() {
     // /arena and /rota open the library with that game's box already open.
     [preview, setPreview] = useState<LibraryGame | null>(() =>
       typeof window !== 'undefined' &&
-      (window.location.pathname === '/arena' || window.location.pathname === '/rota' || window.location.pathname === '/alto' || window.location.pathname === '/diner')
+      (window.location.pathname === '/arena' || window.location.pathname === '/rota' || window.location.pathname === '/alto' || window.location.pathname === '/diner' || isClassic(window.location.pathname.slice(1)))
         ? (gameByLibraryId(window.location.pathname.slice(1)) ?? null)
         : null,
     ),
@@ -166,6 +168,7 @@ export default function SoloGame() {
       (import('./arena/arena-entry').ArenaChoice & { key: number }) | null
     >(null),
     [rota, setRota] = useState<(RotaChoice & { key: number }) | null>(null),
+    [classic, setClassic] = useState<ClassicChoice | null>(null),
     [alto, setAlto] = useState<(AltoChoice & { key: number }) | null>(null),
     [diner, setDiner] = useState<(DinerChoice & { key: number }) | null>(null);
   // Leaving a saved match asks once and says it is saved; practice simply leaves.
@@ -174,7 +177,7 @@ export default function SoloGame() {
     leaving.ask(() => { setOpenOwn(null); setOwnPractice(null); });
   }
   useEffect(() => {
-    if (window.location.pathname === '/arena' || window.location.pathname === '/rota' || window.location.pathname === '/alto' || window.location.pathname === '/diner')
+    if (window.location.pathname === '/arena' || window.location.pathname === '/rota' || window.location.pathname === '/alto' || window.location.pathname === '/diner' || isClassic(window.location.pathname.slice(1)))
       history.replaceState(history.state, '', '/');
   }, []);
   const festival = useFestivalChoice(g, 0);
@@ -680,6 +683,14 @@ export default function SoloGame() {
         </Suspense>
       </div>
     );
+  if (classic)
+    return (
+      <div className="app at-table classics">
+        <Suspense fallback={<main className="startup-loading" aria-busy="true" />}>
+          <ClassicSolo choice={classic} onExit={() => setClassic(null)} />
+        </Suspense>
+      </div>
+    );
   if (diner)
     return (
       <div className="app at-table diner">
@@ -1056,6 +1067,11 @@ export default function SoloGame() {
                 setAlto({ ...choice, key: Date.now() });
               }}
             />
+          ) : preview && isClassic(preview.id) ? (
+            <ClassicSetupBox game={preview} onPlay={(choice) => {
+              setPreview(null);
+              setClassic(choice);
+            }} />
           ) : preview?.id === 'rota' ? (
             <RotaSetupBox
               game={preview}

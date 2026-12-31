@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { ChevronDown, ChevronUp, Play, Users } from 'lucide-react';
 import { CoverImage, paletteVars } from './game-card';
+import { coverGrid, RAIL_PAGE_SIZE } from './library-rail';
 import { StatStrip } from './library-stats';
 import { useMedia, useReelTier } from './use-media';
 import { boxCover } from '@/lib/games/box-covers';
@@ -85,10 +86,9 @@ function stageReducer(stage: Stage, action: StageAction): Stage {
 /**
  * The top of the library: a game playing itself on a big screen, filmed on
  * a desktop for wide screens and on a phone for phones, with every game's
- * cover in a rail on its left. On wide screens the covers grow to fill the
- * height of the footage and its caption exactly, never scrolling (a wheel
- * over them moves the page); on phones they stand in a column that scrolls a
- * page at a time from a button beneath it. The games arrive ordered (played
+ * cover in a scrolling rail on its left. Wide screens fit up to twelve
+ * covers beside the footage and caption. Phones use a single column.
+ * The games arrive ordered (played
  * last first, `byRecent`, then the documented order, which ends with the
  * With friends games, marked with a people badge). Each
  * clip plays once, then the next game takes the stage; hovering or focusing
@@ -110,7 +110,7 @@ export function Showcase({
   onOpen: (game: LibraryGame) => void;
 }) {
   const [index, setIndex] = useState(0);
-  /** The phone column is scrolled to its end: its button goes back up. */
+  /** At the end of the rail the paging button goes back up. */
   const [railEnd, setRailEnd] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -132,7 +132,8 @@ export function Showcase({
   const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement | null>(null);
-  const rail = useRef<HTMLFieldSetElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const pager = useRef<HTMLButtonElement>(null);
   const info = useRef<HTMLDivElement>(null);
   const games = all;
   const game = games[index] ?? games[0];
@@ -254,12 +255,7 @@ export function Showcase({
     return () => cancelAnimationFrame(frame);
   }, [gameId, filmed, turning, games.length]);
 
-  // Wide screens: size the cover grid so it fills the footage's height and
-  // its caption exactly. The rail's width takes room from the footage, which
-  // shortens it, so solve for the width: with c columns and r rows, the rail
-  // is c covers plus gaps, a cover is the height (footage + caption) over r
-  // rows, and the footage is 16:9 in what the rail leaves. Of the column
-  // counts that keep the rail under ~36% of the row, take the biggest covers.
+  // Fit a page of covers beside the player on wide screens.
   useEffect(() => {
     const box = section.current;
     const caption = info.current;
@@ -269,6 +265,7 @@ export function Showcase({
     const measure = () => {
       if (!wide.matches) {
         box.style.removeProperty('--rail-w');
+        box.style.removeProperty('--rail-row');
         box.style.removeProperty('--rail-cols');
         return;
       }
@@ -277,57 +274,64 @@ export function Showcase({
       const rowGap = parseFloat(style.rowGap) || 0;
       const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
       const width = box.clientWidth;
-      const below = rowGap + caption.offsetHeight;
-      const n = grid.children.length;
-      let best: { width: number; cols: number; cover: number } | undefined;
-      for (let cols = 1; cols <= Math.min(n, 6); cols++) {
-        const rows = Math.ceil(n / cols);
-        const k = cols / rows;
-        const railWidth =
-          (k * ((width - columnGap) * (9 / 16) + below - (rows - 1) * gap) +
-            (cols - 1) * gap) /
-          (1 + k * (9 / 16));
-        const cover = (railWidth - (cols - 1) * gap) / cols;
-        if (railWidth > width * 0.36 || cover <= 0) continue;
-        if (!best || cover > best.cover)
-          best = { width: railWidth, cols, cover };
-      }
+      const button = pager.current;
+      const controls =
+        button?.offsetHeight && button.parentElement
+          ? button.offsetHeight +
+            parseFloat(getComputedStyle(button.parentElement).rowGap)
+          : 0;
+      const below = rowGap + caption.offsetHeight - controls;
+      const best = coverGrid(
+        grid.children.length,
+        width,
+        columnGap,
+        below,
+        gap,
+      );
       if (!best) {
         box.style.removeProperty('--rail-w');
+        box.style.removeProperty('--rail-row');
         box.style.removeProperty('--rail-cols');
         return;
       }
       box.style.setProperty('--rail-w', `${Math.floor(best.width)}px`);
       box.style.setProperty('--rail-cols', String(best.cols));
+      box.style.setProperty('--rail-row', `${Math.floor(best.cover)}px`);
     };
     measure();
-    const observer = new ResizeObserver(measure);
+    // A changed rail width also resizes the observed caption and player.
+    let pending = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(measure);
+    });
     observer.observe(box);
     observer.observe(caption);
     wide.addEventListener('change', measure);
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(pending);
       wide.removeEventListener('change', measure);
     };
   }, [games.length]);
 
-  // Phones: keep the playing game's cover in view as the column turns.
+  // Follow the playing game without scrolling the surrounding page. The
+  // last row may be incomplete, so reveal only the edge that is clipped.
   useEffect(() => {
     const box = rail.current;
     const thumb = box?.children[index] as HTMLElement | undefined;
     if (!box || !thumb || box.scrollHeight <= box.clientHeight + 1) return;
-    const top = thumb.offsetTop - box.offsetTop;
-    if (
-      top < box.scrollTop ||
-      top + thumb.offsetHeight > box.scrollTop + box.clientHeight
-    )
-      box.scrollTo({
-        top: top - 4,
+    const top =
+      thumb.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    const bottom = top + thumb.offsetHeight - box.clientHeight;
+    if (top < 2 || bottom > -2)
+      box.scrollBy({
+        top: top < 2 ? top - 3 : bottom + 3,
         behavior: reduced === false ? 'smooth' : 'auto',
       });
   }, [index, reduced]);
 
-  /** The phone column's button: the next page of covers, or back to the top. */
+  /** Show the next page of covers, or go back to the top. */
   const nextPage = () => {
     const box = rail.current;
     if (!box) return;
@@ -420,11 +424,10 @@ export function Showcase({
         <StatStrip game={game} />
       </div>
       {games.length > 1 && (
-        <div className="show-side">
-          <fieldset
+        <fieldset className="show-side" aria-label="Choose a game">
+          <div
             ref={rail}
             className="show-rail"
-            aria-label="Choose a game"
             onScroll={(event) => {
               const box = event.currentTarget;
               setRailEnd(
@@ -449,6 +452,28 @@ export function Showcase({
                     : entry.name
                 }
                 aria-current={i === index}
+                onKeyDown={(event) => {
+                  const box = rail.current;
+                  if (!box || event.altKey || event.ctrlKey || event.metaKey)
+                    return;
+                  const cols =
+                    Number(
+                      getComputedStyle(box).getPropertyValue('--rail-cols'),
+                    ) || 1;
+                  const next: Record<string, number> = {
+                    ArrowUp: i - cols,
+                    ArrowDown: i + cols,
+                    ArrowLeft: i - 1,
+                    ArrowRight: i + 1,
+                    Home: 0,
+                    End: games.length - 1,
+                  };
+                  if (next[event.key] === undefined) return;
+                  event.preventDefault();
+                  (
+                    box.children[next[event.key]] as HTMLElement | undefined
+                  )?.focus();
+                }}
                 onClick={() => {
                   setPicked(true);
                   setIndex(i);
@@ -473,10 +498,11 @@ export function Showcase({
                 )}
               </button>
             ))}
-          </fieldset>
+          </div>
           <button
+            ref={pager}
             type="button"
-            className="show-rail-next"
+            className={`show-rail-next ${games.length <= RAIL_PAGE_SIZE ? 'fits-wide' : ''}`}
             aria-label={railEnd ? 'First games' : 'More games'}
             onClick={nextPage}
           >
@@ -486,7 +512,7 @@ export function Showcase({
               <ChevronDown aria-hidden="true" />
             )}
           </button>
-        </div>
+        </fieldset>
       )}
     </section>
   );

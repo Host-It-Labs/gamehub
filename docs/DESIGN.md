@@ -1,5 +1,25 @@
 # Gamehub design direction
 
+## Durak, 500 Rummy and Yaniv
+
+Each game has two to six seats. Everyone at a table plays. Select the total
+or the number of bots and the other count follows. Play without jokers.
+The face-up examples above the table open the same rules as Learn.
+Gold marks playable piles and the active seat. Durak plays a tapped card
+immediately. The other games let you build a group before playing it.
+
+- Durak uses 36 cards, six per hand and no transfers. The last bout
+  stays dimmed until the next attack.
+- 500 Rummy deals 13 cards each for two players and seven otherwise. Five or six players use two decks. Picking below the top discard requires an
+  immediate play using the deepest card taken. A low ace scores one.
+- Yaniv deals five per hand. Call at seven or less. Asaf adds 30, exact
+  scores of 50 and 100 halve, and going over 100 loses.
+
+The showcase fits up to twelve square covers beside the player on wide
+screens. Extra rows scroll inside that area. The arrow pages through them
+and returns to the start. Long shelves also keep their arrows on desktop.
+The three deck covers are printed by `scripts/classic-covers.mjs`.
+
 ## Rankings that just happen (19 October 2026)
 
 Supersedes the 17 October Casual / Ranked design. William found the mode

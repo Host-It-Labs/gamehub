@@ -1,6 +1,6 @@
 services:
   gamehub:
-    image: ghcr.io/host-it-labs/gamehub:0.32.1
+    image: ghcr.io/host-it-labs/gamehub:0.33.0
     restart: unless-stopped
     init: true
     ports:

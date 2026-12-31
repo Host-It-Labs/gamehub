@@ -1,5 +1,6 @@
 'use client';
 import {
+  Children,
   useCallback,
   useEffect,
   useRef,
@@ -169,6 +170,7 @@ export function ShelfRow({
   children: ReactNode;
 }) {
   const track = useRef<HTMLUListElement>(null);
+  const count = Children.count(children);
   useDragScroll(track);
   const [ends, setEnds] = useState({ start: true, end: true });
   const measure = useCallback(() => {
@@ -184,7 +186,7 @@ export function ShelfRow({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [measure]);
+  }, [measure, count]);
   function page(direction: 1 | -1) {
     const el = track.current;
     if (!el) return;

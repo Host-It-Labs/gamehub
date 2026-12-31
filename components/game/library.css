@@ -470,15 +470,12 @@
     padding-inline: max(56px, calc((100vw - 1500px) / 2 + 56px));
   }
 }
-/* Landscape screens: every shelf shows all its games at once (Quick games
-   has six), no paging. The tiles shrink a little to fit six across, and all
-   shelves share that size; their time and kind chips shrink with them and
-   stay on one line. */
+/* Keep six across on landscape screens. Longer shelves retain their arrows. */
 @media (min-width: 700px) and (orientation: landscape) {
   .lib-main > .lib-sections {
     --tile: min(232px, calc((100cqw - 5 * var(--lib-gap)) / 6));
   }
-  .lib-main > .lib-sections .lib-arrows {
+  .lib-main > .lib-sections .lib-arrows.is-still {
     display: none;
   }
 }
@@ -844,11 +841,13 @@
   grid-area: chips;
   flex-wrap: wrap;
 }
-/* The covers: on phones a column left of the footage that scrolls, with a
-   button beneath it for the next page; on wide screens a grid that the
-   showcase sizes (--rail-w, --rail-cols) to fill the footage and caption's
-   height exactly, never scrolling. Either way the footage sets the height. */
+/* The footage sets the scrolling rail's height. It holds a column on phones
+   and a grid of up to twelve visible covers on wider screens. */
 .show-side {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
   grid-area: rail;
   contain: size;
   min-height: 0;
@@ -862,6 +861,7 @@
   min-inline-size: 0;
   border: 0;
   overflow-y: auto;
+  scroll-padding-block: 3px;
   scrollbar-width: none;
   scroll-snap-type: y proximity;
   display: flex;
@@ -889,6 +889,10 @@
 .show-rail-next svg {
   width: 18px;
   height: 18px;
+}
+.show-rail-next:hover {
+  background: var(--lib-hover);
+  color: var(--lib-ink);
 }
 .show-rail-next:focus-visible {
   outline: 3px solid var(--lib-brass);
@@ -1001,14 +1005,13 @@
     grid-template-areas: 'name chips';
   }
   .show-rail {
-    overflow: hidden;
-    scroll-snap-type: none;
     display: grid;
+    grid-auto-rows: var(--rail-row, max-content);
     grid-template-columns: repeat(var(--rail-cols, 3), minmax(0, 1fr));
     align-content: start;
     gap: 12px;
   }
-  .show-rail-next {
+  .show-rail-next.fits-wide {
     display: none;
   }
 }

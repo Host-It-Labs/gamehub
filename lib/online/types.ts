@@ -1,9 +1,11 @@
+import type { Kind as ClassicKind } from '../games/classics/engine.ts';
 import type { StandaloneId } from '../games/standalone/types.ts';
 import type { AnyGame, AnyMove } from '../games/standalone/registry.ts';
 import type { TriviaLength, TriviaMode } from '../games/party/trivia.ts';
 export type OnlineGameId = GameId | StandaloneId;
-/** Everything the table shelf offers: its own games plus Folio and Relic, which run in their own rooms. */
-export type ShelfGameId = OnlineGameId | 'folio' | 'relic' | 'arena' | 'rota' | 'alto' | 'diner';
+/** Games that open a separate room from the table shelf. */
+export type RoomKind = 'folio' | 'relic' | 'arena' | 'rota' | 'alto' | 'diner' | ClassicKind;
+export type ShelfGameId = OnlineGameId | RoomKind;
 import type {
   Difficulty,
   GameOptions,
@@ -63,8 +65,8 @@ export type Table = GameOptions & {
   /** After a party match: member id → the game they want next. Open for ten
    *  seconds when the table votes; without a deadline the host picks alone. */
   nextVote?: NextGameVote | null;
-  /** The table moved on to Folio, Relic or Arena, which run in their own rooms. */
-  handoff?: { kind: 'folio' | 'relic' | 'arena' | 'rota' | 'alto' | 'diner'; url: string; at: number } | null;
+  /** The table moved on to a separate room. */
+  handoff?: { kind: RoomKind; url: string; at: number } | null;
 };
 export type NextGameVote = {
   endsAt: number | null;
